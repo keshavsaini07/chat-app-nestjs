@@ -1,16 +1,10 @@
-import {
-  Controller,
-  Post,
-  Get,
-  Inject,
-  Body,
-  UsePipes,
-  ValidationPipe,
-} from '@nestjs/common';
+import { Controller, Post, Get, Inject, Body } from '@nestjs/common';
 import { Routes, Services } from '../utils/constants';
 import type { IAuthService } from './auth';
 import { CreateUserDto } from './dtos/CreateUser.dto';
 import type { IUserService } from '../users/user';
+import { serialize } from 'v8';
+import { classToPlain, instanceToPlain } from 'class-transformer';
 
 @Controller(Routes.AUTH)
 export class AuthController {
@@ -20,9 +14,8 @@ export class AuthController {
   ) {}
 
   @Post('register')
-  registerUser(@Body() createUserDto: CreateUserDto) {
-    console.log(createUserDto);
-    this.userService.createUser(createUserDto);
+  async registerUser(@Body() createUserDto: CreateUserDto) {
+    return instanceToPlain(await this.userService.createUser(createUserDto));
   }
 
   @Post('login')
