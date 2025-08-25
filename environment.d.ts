@@ -6,5 +6,6 @@ declare namespace NodeJS {
     MYSQL_DB_PORT?: string;
     MYSQL_DB_USERNAME?: string;
     MYSQL_DB_PASSWORD?: string;
+    SECRET_COOKIE?: string;
   }
 }

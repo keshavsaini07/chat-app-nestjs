@@ -1,6 +1,6 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { IUserService } from './user';
-import { CreateUserDetails } from '../utils/types';
+import { CreateUserDetails, FindUserParams } from '../utils/types';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { User } from '../utils/typeorm';
@@ -21,5 +21,9 @@ export class UsersService implements IUserService {
     const password = await hashPassword(userDetails.password);
     const newUser = this.userRepository.create({ ...userDetails, password });
     return this.userRepository.save(newUser);
+  }
+
+  findUser(findUserParams: FindUserParams): Promise<User | null> {
+    return this.userRepository.findOneBy(findUserParams);
   }
 }

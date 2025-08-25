@@ -1,10 +1,18 @@
-import { Controller, Post, Get, Inject, Body } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Get,
+  Inject,
+  Body,
+  UseGuards,
+  Request,
+} from '@nestjs/common';
 import { Routes, Services } from '../utils/constants';
 import type { IAuthService } from './auth';
 import { CreateUserDto } from './dtos/CreateUser.dto';
 import type { IUserService } from '../users/user';
-import { serialize } from 'v8';
-import { classToPlain, instanceToPlain } from 'class-transformer';
+import { instanceToPlain } from 'class-transformer';
+import { LocalAuthGuard } from './utils/Guards';
 
 @Controller(Routes.AUTH)
 export class AuthController {
@@ -18,8 +26,12 @@ export class AuthController {
     return instanceToPlain(await this.userService.createUser(createUserDto));
   }
 
+  @UseGuards(LocalAuthGuard)
   @Post('login')
-  login() {}
+  login(@Request() req: any) {
+    console.log('inside login');
+    return req.user;
+  }
 
   @Get('status')
   status() {}
