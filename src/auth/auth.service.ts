@@ -20,6 +20,6 @@ export class AuthService implements IAuthService {
     }
     const validPassword = await compareHash(password, user.password);
 
-    return validPassword;
+    return validPassword ? user : null;
   }
 }

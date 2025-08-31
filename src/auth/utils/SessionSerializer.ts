@@ -9,7 +9,7 @@ import { User } from '../../utils/typeorm';
 
 export class SessionSerializer extends PassportSerializer {
   constructor(
-    @Inject(Services.AUTH) private readonly userService: IUserService,
+    @Inject(Services.USERS) private readonly userService: IUserService,
   ) {
     super();
   }
@@ -17,8 +17,13 @@ export class SessionSerializer extends PassportSerializer {
   serializeUser(user: User, done: Function) {
     done(null, user);
   }
-  async deserializeUser(user: User | null, done: Function) {
-    const userDb = await this.userService.findUser({ id: user!.id });
-    return userDb ? done(null, userDb) : done(null, null);
+  async deserializeUser(user: User, done: Function) {
+    try {
+      const userDb = await this.userService.findUser({ id: user.id });
+      return userDb ? done(null, userDb) : done(null, null);
+    } catch (error) {
+      throw new Error();
+      console.log(error);
+    }
   }
 }

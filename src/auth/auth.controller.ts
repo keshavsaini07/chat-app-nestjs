@@ -5,14 +5,17 @@ import {
   Inject,
   Body,
   UseGuards,
-  Request,
+  Req,
+  Res,
+  HttpStatus,
 } from '@nestjs/common';
 import { Routes, Services } from '../utils/constants';
 import type { IAuthService } from './auth';
 import { CreateUserDto } from './dtos/CreateUser.dto';
 import type { IUserService } from '../users/user';
 import { instanceToPlain } from 'class-transformer';
-import { LocalAuthGuard } from './utils/Guards';
+import { AuthenticatedGuard, LocalAuthGuard } from './utils/Guards';
+import { type Request, type Response } from 'express';
 
 @Controller(Routes.AUTH)
 export class AuthController {
@@ -28,13 +31,18 @@ export class AuthController {
 
   @UseGuards(LocalAuthGuard)
   @Post('login')
-  login(@Request() req: any) {
+  login(@Req() req: Request, @Res() res: Response) {
     console.log('inside login');
+    res.send(HttpStatus.OK);
     return req.user;
   }
 
   @Get('status')
-  status() {}
+  @UseGuards(AuthenticatedGuard)
+  status(@Req() req: Request, @Res() res: Response) {
+    // console.log(req.user);
+    res.send(req.user);
+  }
 
   @Post('logout')
   logout() {}

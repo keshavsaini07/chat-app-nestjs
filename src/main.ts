@@ -16,6 +16,7 @@ async function bootstrap() {
 
   const sessionRepository = app.get(DataSource).getRepository(SessionEntity);
 
+  app.enableCors({ origin: 'http://localhost:5173', credentials: true });
   app.setGlobalPrefix('api');
   app.useGlobalPipes(new ValidationPipe());
 
