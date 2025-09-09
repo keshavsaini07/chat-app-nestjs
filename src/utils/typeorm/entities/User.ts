@@ -1,5 +1,12 @@
 import { Exclude } from 'class-transformer';
-import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Entity,
+  Column,
+  PrimaryGeneratedColumn,
+  OneToOne,
+  JoinColumn,
+} from 'typeorm';
+import { Participant } from './Participant';
 
 @Entity({ name: 'users' })
 export class User {
@@ -18,4 +25,8 @@ export class User {
   @Column()
   @Exclude()
   password: string;
+
+  @OneToOne(() => Participant)
+  @JoinColumn()
+  participant: Participant;
 }

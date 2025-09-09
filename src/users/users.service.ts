@@ -24,6 +24,13 @@ export class UsersService implements IUserService {
   }
 
   findUser(findUserParams: FindUserParams): Promise<User | null> {
-    return this.userRepository.findOneBy(findUserParams);
+    return this.userRepository.findOne({
+      where: findUserParams,
+      relations: ['participant'],
+    });
+  }
+
+  saveUser(user: User) {
+    return this.userRepository.save(user);
   }
 }
