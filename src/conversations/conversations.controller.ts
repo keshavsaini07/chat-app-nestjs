@@ -37,7 +37,6 @@ export class ConversationsController {
 
   @Get()
   async getConversations(@AuthUser() user: User) {
-    console.log('In conversations controller', user);
     const { id } = user;
     return this.conversationService.getConversations(id);
   }
