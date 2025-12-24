@@ -1,6 +1,6 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { IMessageService } from './message';
-import { Conversation, Message, User } from '../utils/typeorm';
+import { Conversation, Message } from '../utils/typeorm';
 import { CreateMessageParams } from '../utils/types';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -19,7 +19,7 @@ export class MessageService implements IMessageService {
     user,
     content,
     conversationId,
-  }: CreateMessageParams): Promise<Message> {
+  }: CreateMessageParams): Promise<void> {
     console.log('In messages service');
     const conversation = await this.conversationRepository.findOne({
       where: { id: conversationId },
@@ -35,13 +35,14 @@ export class MessageService implements IMessageService {
         HttpStatus.BAD_REQUEST,
       );
     }
-    conversation.creator = instanceToPlain(conversation.creator) as User;
-    conversation.recipient = instanceToPlain(conversation.recipient) as User;
     const newMessage = this.messageRepository.create({
       content,
       conversation,
       author: instanceToPlain(user),
     });
-    return this.messageRepository.save(newMessage);
+    const savedMessage = await this.messageRepository.save(newMessage);
+    conversation.lastMessageSent = savedMessage;
+    await this.conversationRepository.save(conversation);
+    return;
   }
 }
