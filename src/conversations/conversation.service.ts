@@ -41,7 +41,10 @@ export class ConversationsService implements IConversationsService {
   }
 
   async findConversationById(id: number): Promise<Conversation | null> {
-    return this.conversationRepository.findOneBy({ id });
+    return this.conversationRepository.findOne({
+      where: { id },
+      relations: ['creator', 'recipient'],
+    });
   }
 
   async createConversation(user: User, params: CreateConversationParams) {

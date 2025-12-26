@@ -1,4 +1,4 @@
-import { Body, Controller, Inject, Post } from '@nestjs/common';
+import { Body, Controller, Get, Inject, Param, Post } from '@nestjs/common';
 import { Routes, Services } from '../utils/constants';
 import { type IMessageService } from './message';
 import { CreateMessageDto } from './dtos/CreateMessage.dto';
@@ -18,5 +18,13 @@ export class MessageController {
   ) {
     console.log('In messages controller', user);
     return this.messageService.createMessage({ ...createMessageDto, user });
+  }
+
+  @Get(':conversationId')
+  getMessagesFromConversation(
+    @AuthUser() user: User,
+    @Param('conversationId') conversationId: number,
+  ) {
+    return this.messageService.getMessagesByConversationId(conversationId);
   }
 }
