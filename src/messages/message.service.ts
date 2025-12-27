@@ -19,7 +19,7 @@ export class MessageService implements IMessageService {
     user,
     content,
     conversationId,
-  }: CreateMessageParams): Promise<void> {
+  }: CreateMessageParams): Promise<Message> {
     console.log('In messages service');
     const conversation = await this.conversationRepository.findOne({
       where: { id: conversationId },
@@ -43,7 +43,7 @@ export class MessageService implements IMessageService {
     const savedMessage = await this.messageRepository.save(newMessage);
     conversation.lastMessageSent = savedMessage;
     await this.conversationRepository.save(conversation);
-    return;
+    return savedMessage;
   }
 
   getMessagesByConversationId(conversationId: number): Promise<Message[]> {
