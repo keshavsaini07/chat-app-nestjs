@@ -20,6 +20,7 @@ export class ConversationsService implements IConversationsService {
 
     return this.conversationRepository
       .createQueryBuilder('conversation')
+      .leftJoinAndSelect('conversation.lastMessageSent', 'lastMessageSent')
       .leftJoin('conversation.creator', 'creator')
       .addSelect([
         'creator.id',

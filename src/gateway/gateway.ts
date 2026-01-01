@@ -54,7 +54,7 @@ export class MessagingGateway implements OnGatewayConnection {
 
     // console.log('Author is: ', authorSocket?.user);
     // console.log('Recipient is: ', recipientSocket?.user);
-    recipientSocket!.emit('onMessage', payload);
-    authorSocket!.emit('onMessage', payload);
+    if (authorSocket) authorSocket.emit('onMessage', payload);
+    if (recipientSocket) recipientSocket.emit('onMessage', payload);
   }
 }
