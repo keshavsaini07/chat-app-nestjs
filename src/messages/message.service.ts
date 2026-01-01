@@ -20,7 +20,6 @@ export class MessageService implements IMessageService {
     content,
     conversationId,
   }: CreateMessageParams): Promise<Message> {
-    console.log('In messages service');
     const conversation = await this.conversationRepository.findOne({
       where: { id: conversationId },
       relations: ['creator', 'recipient'],

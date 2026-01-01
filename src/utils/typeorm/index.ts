@@ -1,9 +1,9 @@
 import { User } from './entities/User';
-import { Session as SessionEntity } from './entities/Session';
+import { Session } from './entities/Session';
 import { Conversation } from './entities/Conversation';
 import { Message } from './entities/Message';
 
-const entities = [User, SessionEntity, Conversation, Message];
+const entities = [User, Session, Conversation, Message];
 
-export { User, SessionEntity, Conversation, Message };
+export { User, Session, Conversation, Message };
 export default entities;

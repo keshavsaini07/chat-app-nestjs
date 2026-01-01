@@ -1,4 +1,12 @@
-import { Body, Controller, Get, Inject, Param, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Inject,
+  Param,
+  ParseIntPipe,
+  Post,
+} from '@nestjs/common';
 import { Routes, Services } from '../utils/constants';
 import { type IMessageService } from './message';
 import { CreateMessageDto } from './dtos/CreateMessage.dto';
@@ -18,7 +26,6 @@ export class MessageController {
     @AuthUser() user: User,
     @Body() createMessageDto: CreateMessageDto,
   ) {
-    console.log('In messages controller', user);
     const msg = await this.messageService.createMessage({
       ...createMessageDto,
       user,
@@ -28,10 +35,15 @@ export class MessageController {
   }
 
   @Get(':conversationId')
-  getMessagesFromConversation(
+  async getMessagesFromConversation(
     @AuthUser() user: User,
-    @Param('conversationId') conversationId: number,
+    @Param('conversationId', ParseIntPipe) conversationId: number,
   ) {
-    return this.messageService.getMessagesByConversationId(conversationId);
+    const messages =
+      await this.messageService.getMessagesByConversationId(conversationId);
+    return {
+      id: conversationId,
+      messages,
+    };
   }
 }
