@@ -19,10 +19,13 @@ export class MessageService implements IMessageService {
     user,
     content,
     conversationId,
-  }: CreateMessageParams): Promise<Message> {
+  }: CreateMessageParams): Promise<{
+    message: Message;
+    conversation: Conversation;
+  }> {
     const conversation = await this.conversationRepository.findOne({
       where: { id: conversationId },
-      relations: ['creator', 'recipient'],
+      relations: ['creator', 'recipient', 'lastMessageSent'],
     });
     if (!conversation) {
       throw new HttpException('Conversation not found!', HttpStatus.CONFLICT);
@@ -42,7 +45,7 @@ export class MessageService implements IMessageService {
     const savedMessage = await this.messageRepository.save(newMessage);
     conversation.lastMessageSent = savedMessage;
     await this.conversationRepository.save(conversation);
-    return savedMessage;
+    return { message: savedMessage, conversation };
   }
 
   getMessagesByConversationId(conversationId: number): Promise<Message[]> {

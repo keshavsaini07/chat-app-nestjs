@@ -12,7 +12,7 @@ import { AuthenticatedSocket } from '../utils/interfaces';
 import { Inject, Injectable } from '@nestjs/common';
 import { Services } from '../utils/constants';
 import { type IGatewaySessionManager } from './gateway.session';
-import { Message } from '../utils/typeorm';
+import { Conversation, Message } from '../utils/typeorm';
 
 @WebSocketGateway({
   cors: {
@@ -40,10 +40,13 @@ export class MessagingGateway implements OnGatewayConnection {
   }
 
   @OnEvent('message.create')
-  handleMessageCreateEvent(payload: Message) {
-    console.log('msg recieved: ', payload);
+  handleMessageCreateEvent(payload: {
+    message: Message;
+    conversation: Conversation;
+  }) {
+    console.log('msg recieved');
     const {
-      author,
+      message: { author },
       conversation: { creator, recipient },
     } = payload;
     const authorSocket = this.sessions.getUserSocket(author.id);
